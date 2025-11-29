@@ -1,0 +1,63 @@
+# Klasik ASP Emlak Sitesi - GitIgnore Dosyası
+
+# Görseller - Büyük dosyalar, pushlanmasın
+images/*.jpg
+images/*.jpeg
+images/*.png
+images/*.gif
+images/*.webp
+# Ancak README dosyası pushlanabilir
+!images/README-GORSELLER.md
+!images/.gitkeep
+
+# Windows sistem dosyaları
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Geçici dosyalar
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*.swo
+*~
+
+# IIS log dosyaları
+LogFiles/
+*.log
+
+# Kişisel kurulum scriptleri (kullanıcıya özel)
+# Bunlar isteğe bağlı olarak pushlanabilir, şimdilik dahil ediyoruz
+# hizli-izin-duzelt.bat
+# izinleri-duzelt*.ps1
+
+# IDE dosyaları
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Geçici ASP dosyaları
+*.asp.bak
+
+# Dosya Gezgini ayarları
+desktop.ini
+
+# Backup dosyaları
+*.backup
+*.old
+
+# Database dosyaları (eğer varsa)
+*.mdb
+*.accdb
+*.ldb
+
+# Komut satırı geçmişi
+*.ps1_history
+

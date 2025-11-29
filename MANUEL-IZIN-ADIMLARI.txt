@@ -1,0 +1,62 @@
+========================================
+401.3 HATASI - MANUEL ÇÖZÜM
+========================================
+
+ADIM 1: Klasöre Sağ Tıklayın
+-----------------------------------
+1. Dosya Gezgini'ni açın
+2. C:\Users\aliri\klasikasp klasörüne gidin
+3. Klasöre SAĞ TIKLAYIN
+4. "Özellikler" seçeneğini tıklayın
+
+ADIM 2: Güvenlik Sekmesi
+-----------------------------------
+1. "Güvenlik" sekmesine tıklayın
+2. "Düzenle" butonuna tıklayın
+3. İzinleri değiştirmek için "Devam" diyin (UAC uyarısı)
+
+ADIM 3: IIS Kullanıcılarını Ekleyin
+-----------------------------------
+1. "Ekle" butonuna tıklayın
+2. Şu kullanıcıları sırayla ekleyin:
+
+   a) IIS_IUSRS ekleme:
+      - "IIS_IUSRS" yazın
+      - "Adları Kontrol Et" butonuna tıklayın
+      - "Tamam" butonuna tıklayın
+      - "IIS_IUSRS" seçin
+      - Alt tarafta "Tam Denetim" kutusunu İŞARETLEYİN
+      - "Tamam"
+
+   b) IUSR ekleme:
+      - Tekrar "Ekle" butonuna tıklayın
+      - Bilgisayar adınızı öğrenmek için: Windows tuşu + R → cmd → hostname
+      - Örneğin bilgisayar adınız DESKTOP-ABC123 ise:
+        "DESKTOP-ABC123\IUSR" yazın
+      - VEYA sadece "IUSR" yazın
+      - "Adları Kontrol Et" butonuna tıklayın
+      - "Tamam" butonuna tıklayın
+      - "IUSR" seçin
+      - Alt tarafta "Tam Denetim" kutusunu İŞARETLEYİN
+      - "Tamam"
+
+ADIM 4: Kaydet ve Test Et
+-----------------------------------
+1. Tüm pencereleri "Tamam" ile kapatın
+2. Tarayıcıyı tamamen kapatın
+3. Yeni bir tarayıcı penceresi açın
+4. http://localhost:8080 adresini ziyaret edin
+
+========================================
+ALTERNATIF: Komut Satırı ile
+========================================
+
+Komut İstemi'ni YÖNETİCİ olarak açın ve şunu çalıştırın:
+
+icacls "C:\Users\aliri\klasikasp" /grant "IIS_IUSRS:(OI)(CI)F" /T
+
+Sonra:
+
+icacls "C:\Users\aliri\klasikasp" /grant "IUSR:(OI)(CI)F" /T
+
+========================================

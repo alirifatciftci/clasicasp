@@ -1,0 +1,53 @@
+========================================
+IIS İZİN SORUNU ÇÖZÜMÜ
+========================================
+
+401.3 Unauthorized hatasını düzeltmek için:
+
+YÖNTEM 1: Batch Dosyası (En Kolay)
+-----------------------------------
+1. hizli-izin-duzelt.bat dosyasına SAĞ TIKLAYIN
+2. "Yönetici olarak çalıştır" seçeneğini seçin
+3. İzinler otomatik ayarlanacak
+
+YÖNTEM 2: PowerShell (Yönetici olarak)
+-----------------------------------
+PowerShell'i yönetici olarak açın ve şu komutları çalıştırın:
+
+icacls "C:\Users\aliri\klasikasp" /grant "IIS_IUSRS:(OI)(CI)RX" /T
+icacls "C:\Users\aliri\klasikasp" /grant "IUSR:(OI)(CI)RX" /T
+
+YÖNTEM 3: Manuel (Dosya Gezgini)
+-----------------------------------
+1. C:\Users\aliri\klasikasp klasörüne gidin
+2. Sağ tıklayın → Özellikler → Güvenlik sekmesi
+3. "Düzenle" butonuna tıklayın
+4. "Ekle" → "IIS_IUSRS" yazın → Tamam
+5. "IIS_IUSRS" seçin → "Tam Denetim" işaretleyin → Tamam
+6. Tekrar "Ekle" → "IUSR" yazın → Tamam
+7. "IUSR" seçin → "Tam Denetim" işaretleyin → Tamam
+
+========================================
+IIS KURULUMU HAKKINDA
+========================================
+
+IIS kurulumu genellikle 5-15 dakika sürebilir.
+Kurulum sırasında:
+- İnternet bağlantısı gerekebilir (Windows güncellemeleri için)
+- Bilgisayar yavaşlayabilir
+- İşlem tamamlanana kadar bekleyin
+
+Kurulum tamamlandığında otomatik olarak devam edecektir.
+
+========================================
+SONRAKI ADIMLAR
+========================================
+
+1. İzinleri düzelt (yukarıdaki yöntemlerden biri)
+2. Tarayıcıda aç: http://localhost:8080
+3. Eğer hala sorun varsa IIS'i yeniden başlat:
+   - Windows + R → services.msc
+   - "World Wide Web Publishing Service" bulun
+   - Sağ tıklayın → Yeniden Başlat
+
+========================================
